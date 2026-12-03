@@ -462,7 +462,7 @@ function updatePanel(n) {
 
   let hint = "";
   if (hasMoreToOpen(n)) hint = isTouch ? "Tap to open." : "Click to open.";
-  else if (d.kind === "residue") hint = "Nothing more to open. This stays.";
+  else if (d.kind === "residue") hint = "Nothing more to open.";
   document.getElementById("panelHint").textContent = hint;
 }
 
@@ -473,7 +473,7 @@ function updateLoadBar() {
 function checkFinished() {
   if (!finished && nodes.length === Object.keys(NODES).length) {
     finished = true;
-    showMessage("Everything is open. This is the shadow of one small charger.");
+    showMessage("Everything is open.");
   }
 }
 
@@ -491,7 +491,7 @@ function setupInterface() {
     const wasCarrying = load > 0;
     reset();
     lastPanelKey = "";
-    if (wasCarrying) showMessage("The charger is light again. The tailings are still there.");
+    if (wasCarrying) showMessage("Put down.");
   });
 
   const about = document.getElementById("about");
